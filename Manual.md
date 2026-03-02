@@ -36,9 +36,27 @@ Nominal level | Nominal level, VRMS | Peak amplitude, VPK | Peak-to-peak amplitu
   |   |   |  
 
 # Basic Assembly
+Most likely, your TransAmp kit will come partially assembled, populated with all surface mount components and possibly some connectors. 
 
-v1
+v1 - provided to attendees of the Musical Transduction Workshop @Indexical Santa Cruz on Feb 28, 2026.
 
+<img width="1280" height="720" alt="transAmp-labels" src="https://github.com/user-attachments/assets/0c77e573-3256-4c0e-ac9c-e28df4dbf493" />
+
+v1 is prepared to make it easy to get started with the basic elements needed to play with transducer feedback. 
+
+Specifications
+
+* Power: 4V-12V Center negative (Guitar pedal power supply; 9V center negative recommended)
+* Gain: 200
+
+Postential Modifications
+* Easy
+  * ALternate Input/Output Devices - try different sized input piezos, different sized output exciters, speaker outputs, guitar pickup input, exciter as input, etc. Experiment!
+  * [Battery Power](#battery-power)
+  * Gain change to 20: Gain is set to 200 by default. To change to 20 you will need a pair small wire cutters or a soldering iron. Remove the Gain jumper on the back of the board to change Gain from 200 to 20. 
+* Medium
+  * Gain change: Gain is set to 200 by default. Gain can be set to anywhere between 20 and 200 by adding a resistor across the Gain jumper. This will require soldering. See the table in the [Gain](#gain) option.
+  * 1/4" input: You can make a simple mono 1/4" input adapter 
 # Options
 ## Offboard Connectors
 Through hole solder points are provided to allow you to locate some components off the circuit board for use inside an enclosure for instance. Power, Audio In, Audio Out, and the Input Volume/LPF pot may be easily located offboard. For the most flexibility I recommending using screw terminals for all of these connections. Soldering wire leads for permanent installation is a good idea.
@@ -64,7 +82,7 @@ WARNING: make sure you are following the correct battery polarity, black/negativ
 |---------------|---------------|----------------|
 20  | No Connection
 50  | 1.2k Ohm resistor
-200 | 1.35k Ohm resistor
+200 | 0 Ohm jumper
 
 ## Bass Boost
 Not yet Implemented
