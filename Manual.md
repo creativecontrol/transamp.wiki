@@ -1,26 +1,16 @@
-
-
-Table of Contents
-
-- [Description](#description)
-- [Specifications](#specifications)
-  - [Power](#power)
-  - [Gain](#gain)
-- [Basic Assembly](#basic-assembly)
-- [Options](#options)
-  - [Offboard Connectors](#offboard-connectors)
-  - [Screw Terminals](#screw-terminals)
-  - [Power Options](#power-options)
-  - [Battery Power](#battery-power)
-
 # Description
 The Trans-amp is a general purpose amplifier for playing with transducers of various kinds. The layout of the circuit provides flexibility for experimenting with different devices and settings and is intended to simplify the creation of new musical transduction instruments.
+
 # Specifications
+### A note on polarity: 
+All screw terminal connection points use a square pad to indicate negative and a rounded pad to indicate positive. This can be difficult to see. Polarity is only critical on the power connection.
+![polarity](https://github.com/user-attachments/assets/e8bc6900-f618-4822-a28e-8fe9bc6d5746)
+
 ## Power:
 The TransAmp can accept a wide power supply range of 4V to 12V DC. When the board is populated with a 2.1mm DC power jack it is intended to be used with a standard guitar power supply; 9V Center negative, but it can be used with any center negative power supply within the supply range. There is no polarity protection on the TransAmp. Using the incorrect polarity may damage the electronics. 
 It is also possible to power the TransAmp using a 9V battery. Please see the [battery power option](#battery-power) section. 
 ## Gain:
-The TransAmp has a configurable gain of between 20 and 200. See [Gain](#gain-options) in the Options section for more.
+The TransAmp has a configurable gain of between 20 and 200. See [Gain](#gain-1) in the Options section for more.
 ## Inputs:
 The TransAmp can accept many different input sources. It has been tested with the following:
 * Piezo Discs
@@ -38,7 +28,7 @@ Nominal level | Nominal level, VRMS | Peak amplitude, VPK | Peak-to-peak amplitu
 # Basic Assembly
 Most likely, your TransAmp kit will come partially assembled, populated with all surface mount components and possibly some connectors. 
 
-v1 - provided to attendees of the Musical Transduction Workshop @Indexical Santa Cruz on Feb 28, 2026.
+v1 - provided to attendees of the Musical Transduction Workshop [@Indexical](https://www.indexical.org/) Santa Cruz on Feb 28, 2026.
 
 <img width="1280" height="720" alt="transAmp-labels" src="https://github.com/user-attachments/assets/0c77e573-3256-4c0e-ac9c-e28df4dbf493" />
 
@@ -48,15 +38,23 @@ Specifications
 
 * Power: 4V-12V Center negative (Guitar pedal power supply; 9V center negative recommended)
 * Gain: 200
+* Included exciter: [Tectonic 13mm 2W 8 Ohm TEAX13C02-8/RH](https://www.parts-express.com/Tectonic-TEAX13C02-8-RH-13mm-Exciter-8-Ohms-297-214?quantity=1)
 
 Postential Modifications
-* Easy
-  * ALternate Input/Output Devices - try different sized input piezos, different sized output exciters, speaker outputs, guitar pickup input, exciter as input, etc. Experiment!
+* **Easy**
+  * Alternate Input/Output Devices - try different sized input piezos, different sized output exciters, speaker outputs, guitar pickup input, exciter as input, etc. Experiment!
   * [Battery Power](#battery-power)
   * Gain change to 20: Gain is set to 200 by default. To change to 20 you will need a pair small wire cutters or a soldering iron. Remove the Gain jumper on the back of the board to change Gain from 200 to 20. 
-* Medium
+![gain mod](https://github.com/user-attachments/assets/46299d7e-1cdb-4ad1-a3ff-51ae2f339dc8)
+* **Medium**
   * Gain change: Gain is set to 200 by default. Gain can be set to anywhere between 20 and 200 by adding a resistor across the Gain jumper. This will require soldering. See the table in the [Gain](#gain) option.
-  * 1/4" input: You can make a simple mono 1/4" input adapter 
+  * 1/4" input/output: You can make a simple mono 1/4" input or output adapter that can be inserted into the screw terminals for simple connect/disconnect or extension using a 1/4" jack and two lengths of wire (24ga or 22ga recommended). 
+![quarter-input](https://github.com/user-attachments/assets/c50e3835-a31c-4bb3-8bd9-bef3d279fa70)
+* **Advanced**
+  * 
+  * Low Pass Filter range change
+
+ 
 # Options
 ## Offboard Connectors
 Through hole solder points are provided to allow you to locate some components off the circuit board for use inside an enclosure for instance. Power, Audio In, Audio Out, and the Input Volume/LPF pot may be easily located offboard. For the most flexibility I recommending using screw terminals for all of these connections. Soldering wire leads for permanent installation is a good idea.
@@ -78,8 +76,10 @@ The TransAmp may be powered by a 9V battery. Parts needed:
 WARNING: make sure you are following the correct battery polarity, black/negative. red/positive. Screw terminal DC plugs are often center positive. If you are unsure, use a multimeter continuity tester to be sure. 9V battery clip to 2.1mm DC power plug exists but may be center positive. I recommend making your own so you can be sure of the polarity.
 
 ## Gain
-<span style="white-space: pre-wrap;">Gain allows for the amplifier gain to be adjusted between 20x and 200x. An additional pot may be connected offboard between these two points to allow for variable gain as well.
-|---------------|---------------|----------------|
+Gain allows for the amplifier gain to be adjusted between 20x and 200x. An additional pot may be connected offboard between these two points to allow for variable gain as well.
+
+| Gain Amount | Resistance
+|---------------|---------------|
 20  | No Connection
 50  | 1.2k Ohm resistor
 200 | 0 Ohm jumper
