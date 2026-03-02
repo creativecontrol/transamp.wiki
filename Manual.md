@@ -1,0 +1,92 @@
+
+
+Table of Contents
+
+- [Description](#description)
+- [Specifications](#specifications)
+  - [Power](#power)
+  - [Gain](#gain)
+- [Basic Assembly](#basic-assembly)
+- [Options](#options)
+  - [Offboard Connectors](#offboard-connectors)
+  - [Screw Terminals](#screw-terminals)
+  - [Power Options](#power-options)
+  - [Battery Power](#battery-power)
+
+# Description
+The Trans-amp is a general purpose amplifier for playing with transducers of various kinds. The layout of the circuit provides flexibility for experimenting with different devices and settings and is intended to simplify the creation of new musical transduction instruments.
+# Specifications
+## Power:
+The TransAmp can accept a wide power supply range of 4V to 12V DC. When the board is populated with a 2.1mm DC power jack it is intended to be used with a standard guitar power supply; 9V Center negative, but it can be used with any center negative power supply within the supply range. There is no polarity protection on the TransAmp. Using the incorrect polarity may damage the electronics. 
+It is also possible to power the TransAmp using a 9V battery. Please see the [battery power option](#battery-power) section. 
+## Gain:
+The TransAmp has a configurable gain of between 20 and 200. See [Gain](#gain-options) in the Options section for more.
+## Inputs:
+The TransAmp can accept many different input sources. It has been tested with the following:
+* Piezo Discs
+* Single coil guitar pickups
+* line level inputs (you may want to use lower gain levels to avoid distortion)
+* dynamic transducers or speakers (i.e. transducer/exciter as dynamic contact microphone)
+## Output Impedance:
+The TransAmp can drive a speaker or transducer from 4 to 32 Ohms. It is not intended to drive piezo elements and may produce no sound when used this way. The TransAmp allows for an optional modification to allow for a +4 dBu line level output for integration with additional audio processing devices.
+
+Nominal level | Nominal level, VRMS | Peak amplitude, VPK | Peak-to-peak amplitude, VPP
+-- | -- | -- | --
++4 dBu | 1.228 | 1.736 | 3.472
+  |   |   |  
+
+# Basic Assembly
+
+v1
+
+# Options
+## Offboard Connectors
+Through hole solder points are provided to allow you to locate some components off the circuit board for use inside an enclosure for instance. Power, Audio In, Audio Out, and the Input Volume/LPF pot may be easily located offboard. For the most flexibility I recommending using screw terminals for all of these connections. Soldering wire leads for permanent installation is a good idea.
+
+## Screw terminals:
+Screw terminals may be used for Power, Audio in, and Audio Out. An elongated hole has been provided to allow for the inconsistent sizing of less expensive screw terminal options. These holes should allow use of terminals with slightly less that 0.1" spacing up to 0.13" spacing.
+
+## Power Options:
+The LM386 amplifier has a wide operating power range of 4-12 Volts. The PCB was designed to be used with guitar pedal style 9V, center negative power supplies and the DC power Jack is wired this way. You may also use screw terminals or an offboard power connector to change the polarity or connector type as you need.
+
+## Battery Power
+The TransAmp may be powered by a 9V battery. Parts needed:
+* 9V battery clip or battery clip to 
+* 9V battery (alkaline or rechargable lipo)
+* screw terminal 2.1mm DC Jack (optional as needed) (https://www.adafruit.com/product/369)
+
+9V battery clip may be soldered to the power connection points, attached using screw terminals, or you can use a screw terminal 2.1mm DC jack depending of which options you have on your TransAmp.
+
+WARNING: make sure you are following the correct battery polarity, black/negative. red/positive. Screw terminal DC plugs are often center positive. If you are unsure, use a multimeter continuity tester to be sure. 9V battery clip to 2.1mm DC power plug exists but may be center positive. I recommend making your own so you can be sure of the polarity.
+
+## Gain
+<span style="white-space: pre-wrap;">Gain allows for the amplifier gain to be adjusted between 20x and 200x. An additional pot may be connected offboard between these two points to allow for variable gain as well.
+|---------------|---------------|----------------|
+20  | No Connection
+50  | 1.2k Ohm resistor
+200 | 1.35k Ohm resistor
+
+## Bass Boost
+Not yet Implemented
+
+## Audio Input
+Two audio input connector options are provided. The larger of the two supports screw terminals or standard 0.1" (2.54mm) pin headers for connecting your various inputs. The second, smaller connections support 2mm spacing headers which were intended to be used in devices like the [GraphTech Ghost piezo pickups]("https://graphtech.com/pages/ghost-pickup-systems). Unfortunately these were found to not work with this curcuit.
+The following devices have been tested as inputs
+* Piezo discs (various sizes from X to Y)
+* Single coil guitar pickups
+* Line level inputs??
+* Guitar level inputs
+
+## Input Volume control
+The Volume Control uses a 10k Ohm pot to reduce the input volume of the audio signal. This can be located on board with a 9mm pot, offboard for enclosure or panel mounting, or the volume control may be bypasses by bridging the indicated pins of the potentiometer footprint.
+
+## Output Volume Control 
+Resistors R4 and R5 make up an optional output volume control voltage divider. This could be useful for outputting to addition electronics like FX or a mixer. The direct output is intended to drive a speaker directly. If you want to use the Trans-Amp as a preamp the output volume control needs to be used. For direct output solder a jumper across R4. Either of the output volume resistors can be offboard located pots for a variable output volume. 
+
+## Low Pass Filter
+The Volume Control can be modified to become a single order Low Pass Filter with the addition of a single non-polarized capacitor at C7. The recommended value is 100nF(0.1uF) which provides a cutoff frequency range of just under 16kHz to about 160Hz at the other end. Feel free to experiment with this value. There is a good [RC calculator](https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-low-pass-and-high-pass-filter) This is similar to a guitar tone knob in functionality.  
+
+## Board to Board Connections
+In certain configurations you may want to use multiple boards. To simplify power sharing power pads are located at the edges of the board. These can be soldered to provide power to multiple boards and act as a mechanical connection. If you are not using them I recommend covering them with a dab of nail polish to prevent short circuits
+## Mounting Holes
+Two(2) M3 mounting holes are provided. They are located at the opposing corners of a 10 x 40 mm rectangle.
